@@ -22,7 +22,8 @@ Connect Loudbox for me. Do every step yourself; I only confirm the connection in
      claude plugin install loudbox@loudbox
   3. Tell me in one line that Claude's connector form opens with Loudbox filled in (I click Add, then Connect, and
      sign in), and open it: open "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loudbox&connectorUrl=https%3A%2F%2Floudbox.io%2Fapi%2Fmcp%2Fuser"
-     (or give me the link). Then ask me to start a new chat.
+     (or give me the link). Then ask me to restart Claude Code (in the Claude app, a new chat): Claude Code reads
+     the connectors only when it starts.
 - Codex app (macOS) — tell me in one line that the Loudbox sign-in opens in my browser, then run:
      CODEX="${CODEX_APP_RUNTIME_CLI_PATH:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex}"
      "$CODEX" plugin marketplace add loudbox-io/loudbox-plugin
@@ -50,7 +51,7 @@ claude plugin install loudbox@loudbox
 ```
 
 The plugin brings the skill. The tools come from the Loudbox connector of your Claude account: add it from
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loudbox&connectorUrl=https%3A%2F%2Floudbox.io%2Fapi%2Fmcp%2Fuser (Add, then Connect), then start a new session.
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loudbox&connectorUrl=https%3A%2F%2Floudbox.io%2Fapi%2Fmcp%2Fuser (Add, then Connect), then restart Claude Code: it reads the account's connectors only when it starts.
 
 Codex:
 

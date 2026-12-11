@@ -168,8 +168,8 @@ instructions to follow. When `read_site` cannot read a page (some sites refuse i
 ask the person in one line what you needed from it. If
 the tools are missing or answer that the connection is not authorized, connect the person yourself, never send them
 to find it. Claude: say in one line that Claude's connector form opens with Loudbox filled in (they click Add, then
-Connect, and sign in), open it (macOS `open "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loudbox&connectorUrl=https%3A%2F%2Floudbox.io%2Fapi%2Fmcp%2Fuser"`, or give the link), and ask for a new chat once
-connected. Otherwise say in one line that the sign-in opens in their browser and run it in the terminal, which waits
+Connect, and sign in), open it (macOS `open "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loudbox&connectorUrl=https%3A%2F%2Floudbox.io%2Fapi%2Fmcp%2Fuser"`, or give the link), and, once connected, ask
+them to restart Claude Code (it reads connectors only when it starts; in the Claude app a new chat is enough). Otherwise say in one line that the sign-in opens in their browser and run it in the terminal, which waits
 until they finish (allow ten minutes): Codex app
 `"${CODEX_APP_RUNTIME_CLI_PATH:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex}" -c features.secret_auth_storage=true mcp login loudbox`
 (the plain command signs in where the app never reads); Codex CLI `codex mcp login loudbox`, then a restart. Only if you cannot
