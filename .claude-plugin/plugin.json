@@ -1,0 +1,8 @@
+{
+  "name": "loudbox",
+  "version": "0.4.0",
+  "description": "Loudbox in Claude: sign in, set up your brand's workspace, connect Meta, build the brand book and make creatives, all from the chat.",
+  "author": { "name": "Loudbox", "url": "https://loudbox.io" },
+  "homepage": "https://loudbox.io",
+  "keywords": ["creative", "ads", "brand book", "canvas", "competitors"]
+}

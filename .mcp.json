@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "loudbox": {
+      "type": "http",
+      "url": "https://loudbox.io/api/mcp/user"
+    }
+  }
+}

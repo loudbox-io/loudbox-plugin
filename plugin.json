@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "loudbox",
+  "version": "0.4.0",
+  "description": "Research creatives, work on Canvas and make creative versions through Loudbox tools and its integrated MCP App in Codex. Sign up, set up the workspace, connect Meta and build the brand book from the chat.",
+  "author": {
+    "name": "Loudbox"
+  },
+  "keywords": [
+    "creative",
+    "library",
+    "canvas",
+    "reports",
+    "insights"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Loudbox",
+        "shortDescription": "Creative research and Canvas",
+        "longDescription": "Browse the creative Library, retained visual evidence, transcripts, scoped reports, saved Insights and Canvas of the Loudbox workspaces you choose to connect. You sign in with your Loudbox account and choose which workspaces to connect and what the app may do: read only, edit saved content, use the assistant, manage the workspace or integrations. The plugin holds no credentials.",
+        "developerName": "Loudbox",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Open the Loudbox Library",
+          "Research competitors in my Loudbox workspace",
+          "Help me work on my Loudbox Canvas"
+        ],
+        "brandColor": "#3D30C9",
+        "brandColorDark": "#A99BFF",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg",
+        "websiteURL": "https://loudbox.io",
+        "privacyPolicyURL": "https://loudbox.io/privacy",
+        "termsOfServiceURL": "https://loudbox.io/terms",
+        "capabilities": [
+          "Research creatives and competitors",
+          "Read saved evidence and reports",
+          "Work on Canvas boards"
+        ]
+      },
+      "onboardingSkill": "./skills/loudbox/SKILL.md"
+    }
+  }
+}

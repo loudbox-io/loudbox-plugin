@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "loudbox": {
+      "type": "streamable-http",
+      "url": "https://loudbox.io/api/mcp/user"
+    }
+  }
+}

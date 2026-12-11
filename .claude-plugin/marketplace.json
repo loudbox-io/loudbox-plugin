@@ -1,0 +1,11 @@
+{
+  "name": "loudbox",
+  "owner": { "name": "Loudbox", "url": "https://loudbox.io" },
+  "plugins": [
+    {
+      "name": "loudbox",
+      "source": "./",
+      "description": "Loudbox in Claude: sign in, set up your brand's workspace, connect Meta, build the brand book and make creatives, all from the chat."
+    }
+  ]
+}
