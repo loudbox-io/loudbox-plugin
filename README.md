@@ -16,19 +16,24 @@ Paste this into Claude Code or Codex:
 Install the Loudbox plugin for me from https://github.com/loudbox-io/loudbox-plugin and sign me in.
 Do every step yourself; I only sign in to Loudbox in the browser.
 
-1. Work out whether you are Claude Code or Codex, and install it:
+1. Work out whether you are Claude Code, the Codex app or the Codex CLI. Tell me in one line that the Loudbox
+   sign-in opens in my browser, then run the commands yourself; the sign-in waits until I finish:
    - Claude Code:
      claude plugin marketplace add loudbox-io/loudbox-plugin
      claude plugin install loudbox@loudbox
-   - Codex:
+     then call the mcp__plugin_loudbox_loudbox__authenticate tool if you have it and give me its link;
+     otherwise: script -q /dev/null claude mcp login plugin:loudbox:loudbox
+   - Codex app (macOS):
+     CODEX="${CODEX_APP_RUNTIME_CLI_PATH:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex}"
+     "$CODEX" plugin marketplace add loudbox-io/loudbox-plugin
+     "$CODEX" plugin add loudbox@loudbox
+     "$CODEX" -c features.secret_auth_storage=true mcp login loudbox
+   - Codex CLI:
      codex plugin marketplace add loudbox-io/loudbox-plugin
      codex plugin add loudbox@loudbox
-2. Tell me in one line that the Loudbox sign-in opens in my browser, then start it (it waits until I finish):
-   - Claude Code: call the mcp__plugin_loudbox_loudbox__authenticate tool if you have it and give me its link;
-     otherwise run: script -q /dev/null claude mcp login plugin:loudbox:loudbox
-   - Codex: codex mcp login loudbox
-3. Then call list_loudbox_workspaces and show me my workspaces. If the Loudbox tools are not there yet, ask me
-   to restart you once.
+     codex mcp login loudbox
+2. Then call list_loudbox_workspaces and show me my workspaces. If the Loudbox tools are not there yet, ask me
+   once to restart (Claude Code, Codex CLI) or open a new chat (Codex app).
 ```
 
 More: https://loudbox.io/start
@@ -53,7 +58,8 @@ codex plugin add loudbox@loudbox
 codex mcp login loudbox
 ```
 
-Then restart Codex.
+Then restart Codex. In the Codex app, sign in from Loudbox in its plugin settings instead of `codex mcp login`:
+the app keeps its sign-ins where that command does not write.
 
 A plugin installed from the command line reaches the agent only after a restart.
 

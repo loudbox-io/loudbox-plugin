@@ -169,7 +169,9 @@ the tools are missing or answer that the connection is not authorized, sign the 
 to do it: when the host gives the Loudbox server an `authenticate` tool (Claude Code; load it by name if deferred),
 call it and show the person the sign-in link. Otherwise say in one line that the sign-in opens in their browser and
 run it in the terminal, which waits until they finish (allow ten minutes): Claude Code
-`script -q /dev/null claude mcp login plugin:loudbox:loudbox`, Codex `codex mcp login loudbox`. Only if you cannot
+`script -q /dev/null claude mcp login plugin:loudbox:loudbox`; Codex app
+`"${CODEX_APP_RUNTIME_CLI_PATH:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex}" -c features.secret_auth_storage=true mcp login loudbox`
+(the plain command signs in where the app never reads); Codex CLI `codex mcp login loudbox`, then a restart. Only if you cannot
 run commands, tell them to connect Loudbox with /mcp (Claude Code) or in the plugin settings (Codex, ChatGPT).
 
 If a call is refused for missing permission, say which one the person would grant in
