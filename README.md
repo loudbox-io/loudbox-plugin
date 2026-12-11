@@ -13,27 +13,29 @@ loudbox.io/start").
 Paste this into Claude Code or Codex:
 
 ```
-Install the Loudbox plugin for me from https://github.com/loudbox-io/loudbox-plugin and sign me in.
-Do every step yourself; I only sign in to Loudbox in the browser.
+Connect Loudbox for me. Do every step yourself; I only confirm the connection in the page you open.
 
-1. Work out whether you are Claude Code, the Codex app or the Codex CLI. Tell me in one line that the Loudbox
-   sign-in opens in my browser, then run the commands yourself; the sign-in waits until I finish:
-   - Claude Code:
+- Claude (Claude Code, the Claude app): Loudbox is a connector of my Claude account.
+  1. If you already have Loudbox connector tools (names starting with mcp__claude_ai_Loudbox__), skip to the end.
+  2. In Claude Code, install the plugin for its skill:
      claude plugin marketplace add loudbox-io/loudbox-plugin
      claude plugin install loudbox@loudbox
-     then call the mcp__plugin_loudbox_loudbox__authenticate tool if you have it and give me its link;
-     otherwise: script -q /dev/null claude mcp login plugin:loudbox:loudbox
-   - Codex app (macOS):
+  3. Tell me in one line that Claude's connector form opens with Loudbox filled in (I click Add, then Connect, and
+     sign in), and open it: open "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loudbox&connectorUrl=https%3A%2F%2Floudbox.io%2Fapi%2Fmcp%2Fuser"
+     (or give me the link). Then ask me to start a new chat.
+- Codex app (macOS) — tell me in one line that the Loudbox sign-in opens in my browser, then run:
      CODEX="${CODEX_APP_RUNTIME_CLI_PATH:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex}"
      "$CODEX" plugin marketplace add loudbox-io/loudbox-plugin
      "$CODEX" plugin add loudbox@loudbox
      "$CODEX" -c features.secret_auth_storage=true mcp login loudbox
-   - Codex CLI:
+  then ask me to open a new chat.
+- Codex CLI — the same, with:
      codex plugin marketplace add loudbox-io/loudbox-plugin
      codex plugin add loudbox@loudbox
      codex mcp login loudbox
-2. Then call list_loudbox_workspaces and show me my workspaces. If the Loudbox tools are not there yet, ask me
-   once to restart (Claude Code, Codex CLI) or open a new chat (Codex app).
+  then ask me to restart Codex.
+
+Once connected, call list_loudbox_workspaces and show me my workspaces.
 ```
 
 More: https://loudbox.io/start
@@ -47,8 +49,8 @@ claude plugin marketplace add loudbox-io/loudbox-plugin
 claude plugin install loudbox@loudbox
 ```
 
-Then restart Claude Code, type `/mcp`, choose loudbox, then Authenticate (or run
-`claude mcp login plugin:loudbox:loudbox` in a terminal).
+The plugin brings the skill. The tools come from the Loudbox connector of your Claude account: add it from
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Loudbox&connectorUrl=https%3A%2F%2Floudbox.io%2Fapi%2Fmcp%2Fuser (Add, then Connect), then start a new session.
 
 Codex:
 
