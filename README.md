@@ -13,22 +13,25 @@ loudbox.io/start").
 Paste this into Claude Code or Codex:
 
 ```
-Install the Loudbox plugin for me from https://github.com/loudbox-io/loudbox-plugin.
+Install the Loudbox plugin for me from https://github.com/loudbox-io/loudbox-plugin and sign me in.
+Do every step yourself; I only sign in to Loudbox in the browser.
 
-1. Work out whether you are Claude Code or Codex, and run the commands yourself:
+1. Work out whether you are Claude Code or Codex, and install it:
    - Claude Code:
      claude plugin marketplace add loudbox-io/loudbox-plugin
      claude plugin install loudbox@loudbox
    - Codex:
      codex plugin marketplace add loudbox-io/loudbox-plugin
      codex plugin add loudbox@loudbox
-     codex mcp login loudbox
-     (the login opens a browser: tell me to sign in to Loudbox and choose my workspaces)
-2. Tell me in one line what comes next:
-   - Claude Code: restart Claude Code, then type /mcp, choose loudbox, then Authenticate, and sign in to Loudbox.
-   - Codex: restart Codex.
-3. After the restart, when I write "check Loudbox", call list_loudbox_workspaces and show me my workspaces.
+2. Tell me in one line that the Loudbox sign-in opens in my browser, then start it (it waits until I finish):
+   - Claude Code: call the mcp__plugin_loudbox_loudbox__authenticate tool if you have it and give me its link;
+     otherwise run: script -q /dev/null claude mcp login plugin:loudbox:loudbox
+   - Codex: codex mcp login loudbox
+3. Then call list_loudbox_workspaces and show me my workspaces. If the Loudbox tools are not there yet, ask me
+   to restart you once.
 ```
+
+More: https://loudbox.io/start
 
 ## Or install it yourself
 
@@ -39,7 +42,8 @@ claude plugin marketplace add loudbox-io/loudbox-plugin
 claude plugin install loudbox@loudbox
 ```
 
-Then restart Claude Code, type `/mcp`, choose loudbox, then Authenticate.
+Then restart Claude Code, type `/mcp`, choose loudbox, then Authenticate (or run
+`claude mcp login plugin:loudbox:loudbox` in a terminal).
 
 Codex:
 
