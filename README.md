@@ -5,6 +5,9 @@ research competitors and make creatives. The plugin connects to `https://loudbox
 your Loudbox account (OAuth). It holds no keys. You choose the workspaces and what the agent may do on the consent
 page, and you can revoke the connection at any time at https://loudbox.io/mcp/connections.
 
+What Loudbox is, how to connect it and the first steps: https://loudbox.io/start (or tell your agent "check out
+loudbox.io/start").
+
 ## Install: paste this into the chat
 
 Paste this into Claude Code or Codex:
