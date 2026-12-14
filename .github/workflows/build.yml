@@ -1,0 +1,36 @@
+# Checks the plugin on every push and pull request. On main, a version not released yet becomes a GitHub release
+# vVERSION with both archives: bump "version" in plugin.json (and .claude-plugin/plugin.json) to cut one.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and build
+        run: python3 build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archives
+          path: dist/*.zip
+      - name: Release a new version
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released."
+            exit 0
+          fi
+          python3 -c 'import json; print(json.load(open("directory.json"))["publication"]["release_notes"])' > notes.md
+          (cd dist && sha256sum *.zip) | sed 's/^/    /' >> notes.md
+          gh release create "v$version" dist/*.zip --target "$GITHUB_SHA" --title "Loudbox $version" --notes-file notes.md

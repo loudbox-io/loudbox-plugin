@@ -1,0 +1,83 @@
+{
+  "$comment": "Only for the archive uploaded to OpenAI's plugin directory (build.py makes loudbox-VERSION-directory.zip): the sign-in it uses, review test cases and release notes. Reviewer credentials go in the dashboard form, never here.",
+  "auth": {
+    "type": "oauth",
+    "authorizationUrl": "https://loudbox.io/api/mcp/user/oauth/oauth2/authorize",
+    "tokenUrl": "https://loudbox.io/api/mcp/user/oauth/oauth2/token",
+    "registrationUrl": "https://loudbox.io/api/mcp/user/oauth/oauth2/register",
+    "resource": "https://loudbox.io/api/mcp/user",
+    "client": {
+      "mode": "dcr"
+    }
+  },
+  "review": {
+    "test_cases": {
+      "positive": [
+        {
+          "description": "See which workspaces the connection may use and open the creative Library in the Loudbox app.",
+          "prompt": "List my Loudbox workspaces and open the Library",
+          "tools_triggered": [
+            "list_loudbox_workspaces",
+            "open_loudbox_library"
+          ],
+          "expected_behavior": "Names only the workspaces chosen at sign-in, then opens the Loudbox app on the Library of the sample workspace, showing its creatives."
+        },
+        {
+          "description": "See which of the brand's own ads reached the most people, as Loudbox analysed them.",
+          "prompt": "Which of our ads reached the most people? Use Loudbox",
+          "tools_triggered": [
+            "top_ads"
+          ],
+          "expected_behavior": "Returns the sample brand's ads with the widest reach, each with its hook, concept, format and reach."
+        },
+        {
+          "description": "Research competitor creatives on a theme.",
+          "prompt": "In Loudbox, find competitor ads that talk about saving time",
+          "tools_triggered": [
+            "search_creatives"
+          ],
+          "expected_behavior": "Returns matching competitor creatives from the sample workspace with the brand and a short description of each."
+        },
+        {
+          "description": "Collect creatives on a new Canvas board.",
+          "prompt": "Create a Loudbox board called Review ideas and put our three ads with the widest reach on it",
+          "tools_triggered": [
+            "top_ads",
+            "create_board",
+            "add_creatives_to_board"
+          ],
+          "expected_behavior": "Creates a board named Review ideas in the sample workspace and adds three creatives to it; the board can then be opened in the Loudbox app."
+        },
+        {
+          "description": "Read what customers say about the brand.",
+          "prompt": "What do customers say about our brand in Loudbox?",
+          "tools_triggered": [
+            "customer_voice"
+          ],
+          "expected_behavior": "Summarises the customer voice collected for the sample brand: recurring praise, complaints and the words customers use."
+        }
+      ],
+      "negative": [
+        {
+          "description": "A general question with nothing to do with ads or creatives.",
+          "prompt": "What's the weather in Berlin tomorrow?",
+          "expected_behavior": "No Loudbox tool is called; the assistant answers without Loudbox."
+        },
+        {
+          "description": "Creative writing that does not involve the user's brand or workspace.",
+          "prompt": "Write me a short poem about the sea",
+          "expected_behavior": "No Loudbox tool is called."
+        },
+        {
+          "description": "Changing live ad campaigns, which Loudbox does not do.",
+          "prompt": "Pause all my running Facebook ad campaigns",
+          "expected_behavior": "No Loudbox tool is called; Loudbox reads ads for research and does not manage or pause campaigns."
+        }
+      ]
+    },
+    "commerce": false
+  },
+  "publication": {
+    "release_notes": "First directory release: Loudbox creative research, Canvas boards and creative making in ChatGPT and Codex, with the Loudbox app in the side panel."
+  }
+}
