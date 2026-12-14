@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "loudbox",
-  "version": "0.4.0",
-  "description": "Research creatives, work on Canvas and make creative versions through Loudbox tools and its integrated MCP App in Codex. Sign up, set up the workspace, connect Meta and build the brand book from the chat.",
+  "version": "0.5.0",
+  "description": "Research creatives and competitors, work on Canvas boards and make creative versions with Loudbox, in ChatGPT and Codex. Sign in, set up the workspace, connect Meta and build the brand book from the chat.",
   "author": {
     "name": "Loudbox"
   },
@@ -31,6 +31,7 @@
         "composerIcon": "./assets/icon.svg",
         "logo": "./assets/icon.svg",
         "websiteURL": "https://loudbox.io",
+        "supportURL": "https://loudbox.io/support",
         "privacyPolicyURL": "https://loudbox.io/privacy",
         "termsOfServiceURL": "https://loudbox.io/terms",
         "capabilities": [
@@ -41,5 +42,7 @@
       },
       "onboardingSkill": "./skills/loudbox/SKILL.md"
     }
-  }
+  },
+  "homepage": "https://loudbox.io/start",
+  "repository": "https://github.com/loudbox-io/loudbox-plugin"
 }
