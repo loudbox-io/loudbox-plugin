@@ -44,7 +44,10 @@ link again), signed in with the address the invitation went to, and tick the inv
 
 Open the panel once. Every `open_loudbox` call opens another one (a new tab in Codex), and the one already open
 follows the setup by itself, showing what Loudbox finds as it comes in; open it again only when the person asks for
-another section. Follow a new workspace's start in the chat with `start_progress`: pass the `since` the last result
+another section, or for a workspace you just created. A panel stays on the workspace it was opened for, so right after
+`create_loudbox_workspace` always open Start for the new one: `open_loudbox` with `section: "setup"` and its
+`workspaceId`. Only a person's first Start, open with no workspace yet, moves to the new one by itself. Follow a new
+workspace's start in the chat with `start_progress`: pass the `since` the last result
 gave (the create result gives the first) and `wait_s: 20`; it returns as soon as something new is in. The competitors
 come within seconds: when they are in, name them with a line on each and ask whether any are missing; if two minutes
 pass first, say they are still coming and go on. Never propose competitors while Loudbox is finding them. Add the ones the person names, and when they ask for more (or Loudbox found none),
