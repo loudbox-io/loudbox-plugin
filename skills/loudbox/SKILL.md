@@ -57,8 +57,10 @@ app its App Store and Google Play links, or with neither its Meta Ads Library li
 (`start_progress` says `building`), keep calling it until the first ads are in or two minutes have passed, and say how
 many are in and whose. Then ask whether the brand advertises on Meta; if it does, `connect_meta` gives a link to show the person (ten minutes), or with
 `forColleague: true` a day-long one for whoever holds the ad account; either opens a Loudbox page that says which
-workspace it connects, then Facebook; if it does not, `skip_setup_step` with `step: "meta"` so Start moves on. Never
-ask for a Meta token.
+workspace it connects, then Facebook; if it does not, `skip_setup_step` with `step: "meta"` so Start moves on. Someone
+who already has a Meta access token pastes it in the panel instead: Start, the Meta ad account step, "I have a token".
+Tell them so when they mention one, opening Start (`open_loudbox`, `section: "setup"`) if it is not open. Never ask for
+a token in the chat or take one there.
 
 For a new workspace Loudbox drafts the brand book and what the brand sells from the site by itself: while the tool
 results say it is drafting them, never draft either yourself, and show Loudbox's draft (`brand_book` `read`) only when
